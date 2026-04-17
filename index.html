@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NET TOOB</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="desktop">
+      <section class="window splash-window" id="splashWindow" aria-label="NET TOOB splash screen">
+        <div class="window-body splash-body">
+          <img
+            src="./Assets/NET TOOB - Splash Logo.GIF"
+            alt="NET TOOB splash logo"
+            class="splash-logo"
+          />
+        </div>
+      </section>
+
+      <section class="window app-window is-hidden" id="appWindow" aria-label="NET TOOB main interface">
+        <div class="title-bar">
+          <span class="title-bar__title">
+            <img
+              src="./Assets/Buttons/NET TOOB - Favicon.png"
+              alt=""
+              aria-hidden="true"
+              class="title-bar__icon"
+            />
+            <span class="title-bar__text">NET TOOB Stream</span>
+          </span>
+          <div class="title-bar__controls" aria-hidden="true">
+            <span class="title-bar__control"></span>
+            <span class="title-bar__control title-bar__control--wide"></span>
+            <span class="title-bar__control title-bar__control--close"></span>
+          </div>
+        </div>
+
+        <div class="window-body app-window__body">
+          <section class="top-panel">
+            <button class="win95-button top-panel__button top-panel__button--player" data-panel-toggle="player">
+              <img
+                src="./Assets/Buttons/NET TOOB - Button Icon - Player.png"
+                alt="Player"
+                class="button-face button-face--top"
+              />
+            </button>
+
+            <button class="win95-button top-panel__button top-panel__button--screen" data-panel-toggle="screensaver">
+              <img
+                src="./Assets/Buttons/NET TOOB - Button Icon - Screen Saver.png"
+                alt="Screen Saver"
+                class="button-face button-face--top"
+              />
+            </button>
+
+            <button class="win95-button top-panel__button top-panel__button--info" type="button" id="infoButton">
+              <img
+                src="./Assets/Buttons/NET TOOB - Button Icon - Info.png"
+                alt="Info"
+                class="button-face button-face--small"
+              />
+            </button>
+
+            <button class="win95-button top-panel__button top-panel__button--help" type="button" id="helpButton">
+              <img
+                src="./Assets/Buttons/NET TOOB - Button Icon - Help.png"
+                alt="Help"
+                class="button-face button-face--small"
+              />
+            </button>
+
+            <button class="win95-button top-panel__button top-panel__button--close" type="button" id="closeButton">
+              <img
+                src="./Assets/Buttons/NET TOOB - Button Icon - Close.png"
+                alt="Close"
+                class="button-face button-face--top"
+              />
+            </button>
+          </section>
+
+          <div class="shade-frame" id="shadeFrame">
+            <div class="shade-content">
+              <section class="detail-panel detail-panel--player" data-panel="player" aria-label="Player panel">
+                <div class="detail-grid detail-grid--player">
+                  <button class="win95-button lower-button lower-button--play" type="button" id="launchPlayerButton">
+                    <img
+                      src="./Assets/Buttons/NET TOOB - Button Icon - Play.png"
+                      alt="Play"
+                      class="button-face button-face--wide"
+                    />
+                  </button>
+
+                  <button
+                    class="win95-button lower-button lower-button--select"
+                    type="button"
+                    data-select-media="player"
+                  >
+                    <img
+                      src="./Assets/Buttons/NET TOOB - Button Icon - Select Media File.png"
+                      alt="Select Media File"
+                      class="button-face button-face--wide"
+                    />
+                  </button>
+
+                  <div class="sunken-field sunken-field--panel text-field" id="playerMediaDisplay" data-media-display>
+                    Media File is nettoob.m15
+                  </div>
+                </div>
+              </section>
+
+              <section
+                class="detail-panel detail-panel--screensaver"
+                data-panel="screensaver"
+                aria-label="Screen saver panel"
+              >
+                <div class="detail-grid detail-grid--screensaver">
+                  <div class="screensaver-row screensaver-row--top">
+                    <button class="win95-button lower-button lower-button--test" type="button" id="screenSaverTestButton">
+                      <img
+                        src="./Assets/Buttons/NET TOOB - Button Icon - Test.png"
+                        alt="Test"
+                        class="button-face button-face--wide"
+                      />
+                    </button>
+
+                    <button
+                      class="win95-button lower-button lower-button--select"
+                      type="button"
+                      data-select-media="screensaver"
+                    >
+                      <img
+                        src="./Assets/Buttons/NET TOOB - Button Icon - Select Media File.png"
+                        alt="Select Media File"
+                        class="button-face button-face--wide"
+                      />
+                    </button>
+
+                    <div
+                      class="sunken-field sunken-field--panel text-field"
+                      id="screenSaverMediaDisplay"
+                      data-media-display
+                    >
+                      Media File is nettoob.m15
+                    </div>
+                  </div>
+
+                  <div class="screensaver-row screensaver-row--middle">
+                    <button
+                      class="win95-button lower-button lower-button--utility"
+                      type="button"
+                      id="systemMonitorButton"
+                    >
+                      <img
+                        src="./Assets/Buttons/NET TOOB - Button Icon - System Monitor.png"
+                        alt="System Monitor"
+                        class="button-face button-face--wide"
+                      />
+                    </button>
+
+                    <button
+                      class="win95-button lower-button lower-button--utility"
+                      type="button"
+                      id="playbackLocationButton"
+                    >
+                      <img
+                        src="./Assets/Buttons/NET TOOB - Button Icon - Playback Location.png"
+                        alt="Playback Location"
+                        class="button-face button-face--wide"
+                      />
+                    </button>
+
+                    <div class="sunken-field sunken-field--panel stepper-field">
+                      <span>Start After</span>
+                      <span class="stepper-field__value">10</span>
+                      <span>Minute(s)</span>
+                    <span class="stepper-field__controls" aria-hidden="true">
+                      <button
+                        class="stepper-field__arrow stepper-field__arrow--up"
+                        type="button"
+                        data-stepper-direction="up"
+                        tabindex="-1"
+                        aria-label="Increase start after"
+                      ></button>
+                      <button
+                        class="stepper-field__arrow stepper-field__arrow--down"
+                        type="button"
+                        data-stepper-direction="down"
+                        tabindex="-1"
+                        aria-label="Decrease start after"
+                      ></button>
+                    </span>
+                    </div>
+                  </div>
+
+                  <div class="screensaver-row screensaver-row--bottom">
+                    <button
+                      class="win95-button lower-button lower-button--utility"
+                      type="button"
+                      id="passwordButton"
+                    >
+                      <img
+                        src="./Assets/Buttons/NET TOOB - Button Icon - Password.png"
+                        alt="Password"
+                        class="button-face button-face--wide"
+                      />
+                    </button>
+
+                    <div class="sunken-field sunken-field--panel toggle-field">
+                      <span class="toggle-field__label">Sound Once</span>
+                      <button
+                        class="rocker-toggle"
+                        type="button"
+                        data-toggle-state="on"
+                        aria-pressed="true"
+                        id="soundOnceToggle"
+                      >
+                        <img
+                          class="rocker-toggle__image rocker-toggle__image--on"
+                          src="./Assets/Buttons/NET TOOB - Button - On.png"
+                          alt=""
+                          aria-hidden="true"
+                        />
+                        <img
+                          class="rocker-toggle__image rocker-toggle__image--off"
+                          src="./Assets/Buttons/NET TOOB - Button - Off.png"
+                          alt=""
+                          aria-hidden="true"
+                        />
+                      </button>
+                    </div>
+
+                    <div class="sunken-field sunken-field--panel toggle-field">
+                      <span class="toggle-field__label">Screen Saver</span>
+                      <button
+                        class="rocker-toggle"
+                        type="button"
+                        data-toggle-state="on"
+                        aria-pressed="true"
+                        id="screenSaverToggle"
+                      >
+                        <img
+                          class="rocker-toggle__image rocker-toggle__image--on"
+                          src="./Assets/Buttons/NET TOOB - Button - On.png"
+                          alt=""
+                          aria-hidden="true"
+                        />
+                        <img
+                          class="rocker-toggle__image rocker-toggle__image--off"
+                          src="./Assets/Buttons/NET TOOB - Button - Off.png"
+                          alt=""
+                          aria-hidden="true"
+                        />
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </section>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <input
+      type="file"
+      id="mediaFilePicker"
+      class="visually-hidden"
+      accept="audio/*,video/*"
+    />
+
+    <div class="modal-layer is-hidden" id="passwordModalLayer" aria-hidden="true">
+      <section class="window modal-window password-modal" aria-labelledby="passwordDialogTitle" role="dialog">
+        <div class="title-bar">
+          <span class="title-bar__text" id="passwordDialogTitle">Set Password</span>
+          <div class="title-bar__controls" aria-hidden="true">
+            <span class="title-bar__control title-bar__control--close"></span>
+          </div>
+        </div>
+        <div class="window-body modal-window__body">
+          <div class="password-form">
+            <label class="password-form__row">
+              <span class="password-form__label">Current Password</span>
+              <input class="win95-input" id="currentPasswordInput" type="password" />
+            </label>
+            <label class="password-form__row">
+              <span class="password-form__label">New Password</span>
+              <input class="win95-input" id="newPasswordInput" type="password" />
+            </label>
+            <label class="password-form__row">
+              <span class="password-form__label">Confirm Password</span>
+              <input class="win95-input" id="confirmPasswordInput" type="password" />
+            </label>
+          </div>
+          <div class="modal-actions">
+            <button class="win95-button modal-button" type="button" id="passwordOkButton">
+              <span class="modal-button__label">OK</span>
+            </button>
+            <button class="win95-button modal-button" type="button" id="passwordCancelButton">
+              <span class="modal-button__label">Cancel</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section
+        class="window modal-window alert-modal is-hidden"
+        id="passwordAlert"
+        aria-labelledby="passwordAlertTitle"
+        role="alertdialog"
+      >
+        <div class="title-bar">
+          <span class="title-bar__text" id="passwordAlertTitle">NET TOOB</span>
+          <div class="title-bar__controls" aria-hidden="true">
+            <span class="title-bar__control title-bar__control--close"></span>
+          </div>
+        </div>
+        <div class="window-body modal-window__body">
+          <div class="alert-modal__content">
+            <div class="alert-modal__icon" aria-hidden="true">!</div>
+            <p class="alert-modal__message" id="passwordAlertMessage"></p>
+          </div>
+          <div class="modal-actions modal-actions--center">
+            <button class="win95-button modal-button" type="button" id="passwordAlertOkButton">
+              <span class="modal-button__label">OK</span>
+            </button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div class="modal-layer is-hidden" id="playerModalLayer" aria-hidden="true">
+      <section class="window player-window" id="playerWindow" role="dialog" aria-labelledby="playerWindowTitle">
+        <div class="title-bar">
+          <span class="title-bar__text" id="playerWindowTitle">NET TOOB Player</span>
+        </div>
+        <div class="window-body player-window__body">
+          <div class="player-video-shell">
+            <video id="playerMedia" class="player-media" playsinline preload="metadata"></video>
+          </div>
+          <div class="player-scrub-shell">
+            <div class="player-scrub-track" id="playerScrubTrack">
+              <div class="player-scrub-fill" id="playerScrubFill"></div>
+              <button class="player-scrub-thumb" id="playerScrubThumb" type="button" aria-label="Seek media"></button>
+            </div>
+          </div>
+          <div class="player-controls">
+            <button class="win95-button player-control-button" type="button" id="playerBackButton">
+              <img
+                src="./Assets/Buttons/Media Player Buttons/NET TOOB - Button Icon - Player Backwards.png"
+                alt="Back 15 seconds"
+                class="player-control-icon"
+              />
+            </button>
+            <button class="win95-button player-control-button" type="button" id="playerPlayPauseButton">
+              <img
+                src="./Assets/Buttons/Media Player Buttons/NET TOOB - Button Icon - Player Play.png"
+                alt="Play"
+                class="player-control-icon"
+                id="playerPlayPauseIcon"
+              />
+            </button>
+            <button class="win95-button player-control-button" type="button" id="playerForwardButton">
+              <img
+                src="./Assets/Buttons/Media Player Buttons/NET TOOB - Button Icon - Player Forwards.png"
+                alt="Forward 15 seconds"
+                class="player-control-icon"
+              />
+            </button>
+            <button class="win95-button player-control-button" type="button" id="playerFullscreenButton">
+              <img
+                src="./Assets/Buttons/Media Player Buttons/NET TOOB - Button Icon - Player Full Screen.png"
+                alt="Full Screen"
+                class="player-control-icon"
+              />
+            </button>
+            <button class="win95-button player-control-button" type="button" id="playerEjectButton">
+              <img
+                src="./Assets/Buttons/Media Player Buttons/NET TOOB - Button Icon - Player Eject.png"
+                alt="Eject"
+                class="player-control-icon"
+              />
+            </button>
+            <button class="win95-button player-control-button" type="button" id="playerMuteButton">
+              <img
+                src="./Assets/Buttons/Media Player Buttons/NET TOOB - Button Icon - Player Mute.png"
+                alt="Mute"
+                class="player-control-icon"
+                id="playerMuteIcon"
+              />
+            </button>
+            <div class="sunken-field player-status-box" id="playerStatusBox">STOP</div>
+            <button class="win95-button player-control-button" type="button" id="playerStopButton">
+              <img
+                src="./Assets/Buttons/Media Player Buttons/NET TOOB - Button Icon - Player Stop.png"
+                alt="Stop"
+                class="player-control-icon"
+              />
+            </button>
+            <button class="win95-button player-control-button" type="button" id="playerLoopButton">
+              <img
+                src="./Assets/Buttons/Media Player Buttons/NET TOOB - Button Icon - Player Loop.png"
+                alt="Loop"
+                class="player-control-icon"
+              />
+            </button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div class="modal-layer is-hidden" id="playbackLocationModalLayer" aria-hidden="true">
+      <section
+        class="window modal-window playback-location-modal"
+        role="dialog"
+        aria-labelledby="playbackLocationTitle"
+      >
+        <div class="title-bar">
+          <span class="title-bar__text" id="playbackLocationTitle">Playback Location</span>
+        </div>
+        <div class="window-body modal-window__body">
+          <div class="playback-location-options">
+            <label class="playback-location-option">
+              <input
+                class="win95-radio"
+                type="radio"
+                name="playbackLocation"
+                value="fullscreen"
+                checked
+              />
+              <span>Full Screen</span>
+            </label>
+            <label class="playback-location-option">
+              <input class="win95-radio" type="radio" name="playbackLocation" value="centered" />
+              <span>Centered</span>
+            </label>
+            <label class="playback-location-option">
+              <input class="win95-radio" type="radio" name="playbackLocation" value="random" />
+              <span>Random</span>
+            </label>
+          </div>
+          <div class="modal-actions">
+            <button class="win95-button modal-button" type="button" id="playbackLocationOkButton">
+              <span class="modal-button__label">OK</span>
+            </button>
+            <button class="win95-button modal-button" type="button" id="playbackLocationCancelButton">
+              <span class="modal-button__label">Cancel</span>
+            </button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div class="modal-layer is-hidden" id="screenSaverPasswordModalLayer" aria-hidden="true">
+      <section
+        class="window modal-window screen-saver-password-modal"
+        role="dialog"
+        aria-labelledby="screenSaverPasswordTitle"
+      >
+        <div class="title-bar">
+          <span class="title-bar__text" id="screenSaverPasswordTitle">Screen Saver Password</span>
+        </div>
+        <div class="window-body modal-window__body">
+          <div class="password-form">
+            <label class="password-form__row password-form__row--single">
+              <span class="password-form__label">Password</span>
+              <input class="win95-input" id="screenSaverPasswordInput" type="password" />
+            </label>
+          </div>
+          <div class="modal-actions">
+            <button class="win95-button modal-button" type="button" id="screenSaverPasswordOkButton">
+              <span class="modal-button__label">OK</span>
+            </button>
+            <button class="win95-button modal-button" type="button" id="screenSaverPasswordCancelButton">
+              <span class="modal-button__label">Cancel</span>
+            </button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div class="screen-saver-overlay is-hidden" id="screenSaverOverlay" aria-hidden="true">
+      <div class="screen-saver-stage" id="screenSaverStage">
+        <video id="screenSaverMedia" class="screen-saver-media" playsinline preload="metadata"></video>
+      </div>
+    </div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
